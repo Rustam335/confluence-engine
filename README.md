@@ -81,6 +81,17 @@ plugging in your own conviction model without touching the strategy:
 
     result = run_backtest(df, EmaRsiPullback(), cfg, scorer=trend_strength_scorer)
 
+## Daily mood data (optional)
+
+`AssetFeedMoodAdapter` adds two daily columns to any OHLCV frame: `mentions` (how often people
+write about the asset) and `sentiment` (0 very bearish to 100 very bullish). `MoodFilter` wraps a
+strategy and holds back its BUY when the sentiment is 40 or lower. The data can be late, so a bar
+reads the values from two days before it. Pass the key as
+`AdapterConfig(assetfeed_api_key=...)`; see `examples/mood_filter.py`. This is an example and not a
+trading signal.
+
+[API reference](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=confluence-engine)
+
 ## License
 
 MIT

@@ -21,3 +21,4 @@ class AdapterConfig:
     exchange_api_key: str = ""
     exchange_api_secret: str = ""
     twelvedata_api_key: str = ""
+    assetfeed_api_key: str = ""
